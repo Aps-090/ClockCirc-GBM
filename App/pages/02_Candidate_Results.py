@@ -9,16 +9,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 RESULTS = ROOT / "Reports" / "results"
 
-CANDIDATE_FILE = (
-    RESULTS / "consistent_recurrent_candidates.csv"
-)
+CANDIDATE_FILE = RESULTS / "consistent_recurrent_candidates.csv"
 
-st.set_page_config(
-    page_title="Candidate Results Explorer",
-    page_icon="🧬",
-    layout="wide"
-)
+# Fallback: check the main repository folder
+if not CANDIDATE_FILE.exists():
+    CANDIDATE_FILE = ROOT / "consistent_recurrent_candidates.csv"
 
+st.write("Project root:", ROOT)
+st.write("Candidate file path:", CANDIDATE_FILE)
+st.write("Candidate file exists:", CANDIDATE_FILE.exists())
 
 # 2. Page heading
 
